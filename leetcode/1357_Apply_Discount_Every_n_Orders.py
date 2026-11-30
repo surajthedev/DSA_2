@@ -64,28 +64,43 @@
 #
 #
 #
-# ### 1. Brute Force – Dictionary + Counter
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+# ## 1. Brute Force Approach
 
 python
 
-```
+```python
+
 class Cashier:
 
-    def __init__(self, n: int, discount: int, products: list[int], prices: list[int]):
+    def __init__(self, n: int, discount: int, products: List[int], prices: List[int]):
         self.n = n
         self.discount = discount
         self.products = products
         self.prices = prices
         self.count = 0
 
-    def getBill(self, product: list[int], amount: list[int]) -> float:
+    def getBill(self, product: List[int], amount: List[int]) -> float:
+        self.count += 1
         total = 0
 
         for i in range(len(product)):
-            idx = self.products.index(product[i])
-            total += self.prices[idx] * amount[i]
-
-        self.count += 1
+            for j in range(len(self.products)):
+                if product[i] == self.products[j]:
+                    total += amount[i] * self.prices[j]
+                    break
 
         if self.count % self.n == 0:
             total = total * (100 - self.discount) / 100
@@ -93,14 +108,15 @@ class Cashier:
         return float(total)
 ```
 
-### 2. Optimal – HashMap
+## 2. Optimal Approach (Using HashMap)
 
-python
+Optimalpython
 
-```
+```python
+
 class Cashier:
 
-    def __init__(self, n: int, discount: int, products: list[int], prices: list[int]):
+    def __init__(self, n: int, discount: int, products: List[int], prices: List[int]):
         self.n = n
         self.discount = discount
         self.count = 0
@@ -110,16 +126,25 @@ class Cashier:
             for i in range(len(products))
         }
 
-    def getBill(self, product: list[int], amount: list[int]) -> float:
+    def getBill(self, product: List[int], amount: List[int]) -> float:
+        self.count += 1
         total = 0
 
-        for p, a in zip(product, amount):
-            total += self.price_map[p] * a
-
-        self.count += 1
+        for i in range(len(product)):
+            total += self.price_map[product[i]] * amount[i]
 
         if self.count % self.n == 0:
             total *= (100 - self.discount) / 100
 
         return float(total)
 ```
+
+## Complexity
+
+| Approach | Time Complexity | Space Complexity |
+| --- | --- | --- |
+| Brute Force | O(m × k) per bill | O(1) |
+| Optimal | O(k) per bill | O(m) |
+
+- `m` = number of products in supermarket.
+- `k` = number of products in customer's bill.
